@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Tempo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="container">
+        <section class="card">
+            <h1>Conversor de Tempo</h1>
+            <p>Converta unidades de tempo de forma rápida e simples.</p>
+
+            <label for="valor">Valor</label>
+            <input
+                type="number"
+                id="valor"
+                placeholder="Digite um valor"
+                min="0"
+                step="any"
+            >
+
+            <div class="campos">
+                <div>
+                    <label for="origem">De</label>
+                    <select id="origem">
+                        <option value="segundo">Segundos</option>
+                        <option value="minuto">Minutos</option>
+                        <option value="hora">Horas</option>
+                        <option value="dia">Dias</option>
+                        <option value="semana">Semanas</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="destino">Para</label>
+                    <select id="destino">
+                        <option value="segundo">Segundos</option>
+                        <option value="minuto">Minutos</option>
+                        <option value="hora">Horas</option>
+                        <option value="dia">Dias</option>
+                        <option value="semana">Semanas</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="converter">Converter</button>
+
+            <div class="resultado">
+                <span>Resultado</span>
+                <strong id="resultado">0</strong>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

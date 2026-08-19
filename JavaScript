@@ -1,0 +1,42 @@
+const fatores = {
+    segundo: 1,
+    minuto: 60,
+    hora: 3600,
+    dia: 86400,
+    semana: 604800
+};
+
+const valor = document.getElementById("valor");
+const origem = document.getElementById("origem");
+const destino = document.getElementById("destino");
+const botao = document.getElementById("converter");
+const resultado = document.getElementById("resultado");
+
+function converterTempo() {
+    const numero = Number(valor.value);
+
+    if (valor.value === "" || numero < 0 || !Number.isFinite(numero)) {
+        resultado.textContent = "Digite um valor válido";
+        return;
+    }
+
+    // Converte primeiro para segundos
+    const segundos = numero * fatores[origem.value];
+
+    // Converte de segundos para a unidade escolhida
+    const convertido = segundos / fatores[destino.value];
+
+    resultado.textContent =
+        `${convertido.toLocaleString("pt-BR", {
+            maximumFractionDigits: 6
+        })} ${destino.options[destino.selectedIndex].text.toLowerCase()}`;
+}
+
+botao.addEventListener("click", converterTempo);
+
+// Permite converter pressionando Enter
+valor.addEventListener("keydown", function (evento) {
+    if (evento.key === "Enter") {
+        converterTempo();
+    }
+});
